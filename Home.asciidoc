@@ -1,0 +1,36 @@
+= New-ML - a fantasy future version of UML
+
+What's missing in UML from a semantic point of view? The key features we believe are the ability to 'natively' (whatever that might mean) represent external terminology entities, and to connect seamlessly with external terminologies / ontologies. The word 'terminologies' here means terminologies like http://ihtsdo.org[SNOMED CT] or http://apps.who.int/classifications/icd10/browse/2016/en[ICD10].
+
+A similar should apply to ontologies like those found at the http://www.obofoundry.org/[OBO Foundry].
+
+== Abstract model of 'Terminology'
+
+We consider a terminology to be a collection of 'concept' nodes connected by 'relationships'. Ideally, the word 'class' or 'category' would be used instead of 'concept', since what is really identified is a class, rather than an 'individual'. However, since the term 'concept' is ubiquitous in the terminology space, we'll use it here. Thus, a terminology concept can be said to 'classify' individuals or instances in the real world. For example the concept 'malignant neoplasm' in SNOMED CT classifies those humans having cancer. 
+
+The special relationship 'is-a' represents specialisation of a concept within another one such that all instances of the left-hand concept fall within the total set of instances of the right hand class. For example, leukaemia IS-A malignant_neoplasm.
+
+The total structure formed by the relationships in a terminology creates a semantic network in which the IS-A relationship creates classificatory trees corresponding to types of things in the real world, from the general to the specific.
+
+One of the uses of terminology is to provide possible 'values' for coded properties in information models. Since the entire set of concepts is not typically useful for this, there is a need for _value sets_, i.e. specific subsets of concepts that form meaningful sets of possible answers to specific properties or questions.
+
+For obvious reasons, terminologies are versioned, so to be completely correct, any reference to a concept, relationship or value set within a terminology should be understood to be to a specific version, which may just be the 'latest' (whatever that happens to be).
+
+== Representing Terminology Concepts in UML
+
+The following sections describe features that if added to UML would enable it to treat terminologies, their concepts and their value sets as first order entities.
+
+=== Referring to a Terminology
+
+A terminology can be referred to using a URI. This logically refers to a named version of the terminology, or if not, the latest published version is implied.
+
+Possible approaches in UML
+
+=== Referring to a Concept
+
+* URI as reference to concept within current or a given version of a terminology
+
+This can be understood as embodying the parts:
+
+* terminology identifier
+* concept code

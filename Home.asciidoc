@@ -1,4 +1,4 @@
-= New-ML - a fantasy future version of UML
+= New-ML - a fantasy version of UML
 
 What's missing in UML from a semantic point of view? The key features we believe are the ability to 'natively' (whatever that might mean) represent external terminology entities, and to connect seamlessly with external terminologies / ontologies. The word 'terminologies' here means terminologies like http://ihtsdo.org[SNOMED CT] or http://apps.who.int/classifications/icd10/browse/2016/en[ICD10].
 
@@ -16,21 +16,89 @@ One of the uses of terminology is to provide possible 'values' for coded propert
 
 For obvious reasons, terminologies are versioned, so to be completely correct, any reference to a concept, relationship or value set within a terminology should be understood to be to a specific version, which may just be the 'latest' (whatever that happens to be).
 
-== Representing Terminology Concepts in UML
+== Connecting UML to Terminology
 
 The following sections describe features that if added to UML would enable it to treat terminologies, their concepts and their value sets as first order entities.
 
 === Referring to a Terminology
 
-A terminology can be referred to using a URI. This logically refers to a named version of the terminology, or if not, the latest published version is implied.
+A terminology can be referred to using a standardised URI. This logically refers to a named version of the terminology, or if not, the latest published version is implied.
 
-Possible approaches in UML
-
-=== Referring to a Concept
-
-* URI as reference to concept within current or a given version of a terminology
-
-This can be understood as embodying the parts:
+Its logical parts are:
 
 * terminology identifier
+* version identifier
+
+==== Possible approaches in UML:
+
+. Add a `Uri` built-in type (possibly inheriting from `String`); name a property intended to refer to a terminology with an obvious name, e.g. `terminology_id`
+. Add a built-in type such as `TerminologyRef`; use this as the type for terminology references.
+
+----
+class TerminologyRef
+    value: Uri;
+    terminology_id(): String;
+    terminology_version(): String;
+end
+----
+
+To avoid using long URI values throughout models and data, it would be useful to have a namespace that can be equated to a URI that points to a terminology.
+
+=== Referring to a Terminology Concept
+
+Similarly to a reference to a terminology, a concept is concretely referred to using a standardised URI. The logical parts of the reference are:
+
+* terminology identifier (including version)
 * concept code
+
+==== Possible approaches in UML:
+
+* Add a `Uri` built-in type to use as a reference to concept within a terminology (version); name properties appropriately so it is clear that the URI value is a terminology concept reference.
+* Add a built-in type such as `TerminologyConceptRef`, defined below.
+
+----
+class TerminologyConceptRef
+    value: Uri;
+    code(): String;
+    terminology(): TerminologyRef;
+end
+----
+
+=== Referring to a Terminology Value set
+
+A value set can also be concretely referred to using a standardised URI. The logical parts of the reference are:
+
+* terminology identifier (including version)
+* value set identifier
+* value set version
+
+==== Possible approaches in UML:
+
+* Add a `Uri` built-in type to use as a reference to concept within a terminology (version); name properties appropriately so it is clear that the URI value is a terminology value set reference.
+* Add a built-in type such as `TerminologyValueSetRef`, defined below.
+
+----
+class TerminologyValueSetRef
+    value: Uri;
+    id(): String;
+    value_set_version(): String;
+    terminology(): TerminologyRef;
+end
+----
+
+== Relationship to UML `Enum` Meta-type
+
+The approach in Archetype Modelling Language (AML) has been to treat terminology as a logical extension of the UML built `enum` meta-type, such that the concepts in a terminology can be treated as members of an enumeration.
+
+=== Making this work
+
+=== Alternative View
+
+Another view says that enumerated types in UML are by definition:
+
+* a finite subset of values of a basic type, typically `String`, `Integer` or `Real`, where each value has a symbolic name. The basic type need not be declared, since UML permits only the set of labels to be defined, but when mapped into any programming language, these will be converted by default to a series of integer values.
+* statically defined and fully known at compile time, including all possible values, so that each symbol in the enumeration, e.g. `ORANGE`, `APPLE`, `PEAR` are available to the programmer / model to use as design time.
+
+They are typically used for small value sets which modellers / programmers decide can be hardwired into the model or code, such as possible result codes for POSIX function calls, error levels etc. 
+
+In this view, a UML enumeration cannot contain a set of values unknown at design time. This provides a justification for using dedicated built-in types, and not breaking the standard understanding of 'enums' in UML or programming languages.

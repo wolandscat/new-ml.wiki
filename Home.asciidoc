@@ -92,6 +92,8 @@ The approach in Archetype Modelling Language (AML) has been to treat terminology
 
 === Making this work
 
+TBD - Harold
+
 === Alternative View
 
 Another view says that enumerated types in UML are by definition:
